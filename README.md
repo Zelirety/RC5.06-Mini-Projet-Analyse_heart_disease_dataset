@@ -63,7 +63,6 @@ Elle permet donc de réaliser un problème de **classification binaire supervis�
 ### Description des fichiers
 
 - **data/heart.csv** : jeu de données utilisé pour l'analyse.
-- **src/main.ipynb** : notebook Jupyter permettant d'explorer les données et de visualiser les résultats.
 - **src/main.py** : point d'entrée principal du programme.
 - **src/model.py** : définition et configuration des modèles de Machine Learning.
 - **src/model_wapper.py** : gestion de l'exécution des modèles.
