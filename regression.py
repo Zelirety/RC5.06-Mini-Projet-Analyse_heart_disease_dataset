@@ -1,49 +1,78 @@
+
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
-# from sklearn.linear_model import LinearRegression
-# from sklearn.metrics import mean_squared_error, r2_score
+
 
 class LinearRegression:
     def __init__(self):
         self.m = None
         self.b = None
-            
-    def fit(self,X_train,y_train):
+
+    def fit(self, X_train, y_train):
+        X_train = np.array(X_train).flatten()
+        y_train = np.array(y_train)
+
+        x_mean = X_train.mean()
+        y_mean = y_train.mean()
+
         num = 0
         den = 0
-        for i in range(X_train.shape[0]):    
-            num = num + ((X_train[i] - X_train.mean())*(y_train[i] - y_train.mean()))
-            den = den + ((X_train[i] - X_train.mean())*(X_train[i] - X_train.mean()))
-        self.m = num/den
-        self.b = y_train.mean() - (self.m * X_train.mean())
-        print(self.m)
-        print(self.b)       
-    
-    def predict(self,X_test):
-        print(X_test)
+
+        for i in range(len(X_train)):
+            num += (X_train[i] - x_mean) * (y_train[i] - y_mean)
+            den += (X_train[i] - x_mean) ** 2
+
+        self.m = num / den
+        self.b = y_mean - (self.m * x_mean)
+
+        print("Slope (m):", self.m)
+        print("Intercept (b):", self.b)
+
+    def predict(self, X_test):
+        X_test = np.array(X_test).flatten()
         return self.m * X_test + self.b
 
-# Charger le CSV
+    def score(self, X_test, y_test):
+        y_test = np.array(y_test)
+        y_prediction = self.predict(X_test)
+
+        ss_res = np.sum((y_test - y_prediction) ** 2)
+        ss_tot = np.sum((y_test - y_test.mean()) ** 2)
+
+        return 1 - (ss_res / ss_tot)
+
+
+# Load CSV
 data = pd.read_csv("data/heart.csv")
+
+# Remove spaces from column names
+data.columns = data.columns.str.strip()
+
+# Sort by age
 data = data.sort_values("age")
 
+# Select features and target
+X = data["age"].values
+y = data["thalach"].values
 
-X = data[["age"]]
-y = data[" thalach"]
-
+# Create and train model
 model = LinearRegression()
 model.fit(X, y)
 
+# Predictions
 y_prediction = model.predict(X)
-model.score(X, y)
 
+# Evaluation
 print("R² :", model.score(X, y))
-print("MSE :", ((y - y_prediction) ** 2).mean())
+print("MSE :", np.mean((y - y_prediction) ** 2))
 
-plt.scatter(X, y, label="heart_disease_dataset")
-plt.plot(X, y_prediction, color="red", label="Régression linéaire")
-plt.title("Régression linéaire entre age et thalach")
-plt.xlabel("age")
-plt.ylabel("thalach")
+# Plot
+plt.scatter(X, y, label="Heart disease dataset")
+plt.plot(X, y_prediction, color="red", label="Linear Regression")
+
+plt.title("Linear Regression between age and thalach")
+plt.xlabel("Age")
+plt.ylabel("Maximum heart rate (thalach)")
 plt.legend()
 plt.show()
