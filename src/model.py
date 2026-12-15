@@ -116,13 +116,13 @@ class SVM:
         return np.mean(y_pred == y)
 
 def arbre_decision(data):
-    if data["cp"] == 0:
-        if data["exang"] == 1:
+    if data["age"] >= 60:
+        if data["thalach"] <= 150:
             return 0
         else:
             return 1
     else:
-        if data["oldpeak"] >= 2:
+        if data["cp"] == 0:
             return 0
         else:
             return 1

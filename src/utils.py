@@ -47,14 +47,9 @@ def plot_decision_boundary(svm, X, y, title, kernel_name, chemin=None):
 
     if chemin:
         fig.savefig(chemin, dpi=120, bbox_inches="tight")
-        print(f"Figure enregistree dans {chemin}")
     else:
         plt.show()
 
-
-# ---------------------------------------------------------------------------
-# Correlation de Pearson (implementation "maison", sans librairie dediee)
-# ---------------------------------------------------------------------------
 import math
 
 
@@ -91,21 +86,17 @@ def afficher_matrice(matrice, chemin=None):
     colonnes = list(matrice.keys())
     n = len(colonnes)
 
-    # Transformer le dictionnaire en tableau 2D de valeurs
     valeurs = [[matrice[c1][c2] for c2 in colonnes] for c1 in colonnes]
 
     fig, ax = plt.subplots(figsize=(9, 8))
 
-    # Carte de chaleur : couleur divergente centree sur 0 (-1 rouge, +1 bleu)
     image = ax.imshow(valeurs, cmap="coolwarm", vmin=-1, vmax=1)
 
-    # Graduations avec le nom des colonnes
     ax.set_xticks(range(n))
     ax.set_yticks(range(n))
     ax.set_xticklabels(colonnes, rotation=90)
     ax.set_yticklabels(colonnes)
 
-    # Ecrire la valeur dans chaque case
     for i in range(n):
         for j in range(n):
             v = valeurs[i][j]
@@ -113,8 +104,8 @@ def afficher_matrice(matrice, chemin=None):
             ax.text(j, i, f"{v:.2f}", ha="center", va="center",
                     color=couleur, fontsize=7)
 
-    fig.colorbar(image, label="Coefficient de Pearson")
-    ax.set_title("Matrice de correlation (Pearson)")
+    fig.colorbar(image)
+    ax.set_title("Matrice de correlation")
     fig.tight_layout()
 
     plt.show()
@@ -131,14 +122,13 @@ def boite_moustache(data, chemin=None):
     ax.set_xticks(range(1, len(colonnes) + 1))
     ax.set_xticklabels(colonnes, rotation=90)
 
-    ax.set_title("Boites a moustaches des variables (donnees normalisees)")
+    ax.set_title("Boites a moustaches des variables")
     ax.set_ylabel("Valeur")
     ax.grid(True, axis="y", linestyle="--", alpha=0.5)
     fig.tight_layout()
 
     if chemin:
         fig.savefig(chemin, dpi=120, bbox_inches="tight")
-        print(f"Boxplot enregistre dans {chemin}")
     else:
         plt.show()
 

@@ -42,7 +42,12 @@ def runSVM(data, features=("thalach", "oldpeak"), chemin_prefixe=None):
 def runArbre(data):
     train, test = train_test_split(data, test_size=0.3, random_state=42)
 
-    bons = sum(arbre_decision(test.iloc[i]) == test.iloc[i]["target"] for i in range(len(test)))
+    bons = 0
+    for i in range(len(test)):
+        if (arbre_decision(test.iloc[i]) == test.iloc[i]["target"]):
+            bons += 1
+    accuracy = bons / len(test)
+
     accuracy = bons / len(test)
     print(f"Précision finale : {accuracy:.2f}")
 
@@ -134,12 +139,12 @@ def plot_arbre(chemin=None):
                 ha="center", va="center",
                 bbox=dict(boxstyle="round,pad=0.1", facecolor="white", edgecolor="none"))
 
-    noeud(0.5, 0.92, "cp == 0", "#cfe8ff")
-    noeud(0.24, 0.58, "exang == 1", "#cfe8ff")
-    noeud(0.76, 0.58, "oldpeak >= 2", "#cfe8ff")
-    noeud(0.09, 0.18, "SAIN (0)", "#00ff37")
+    noeud(0.5, 0.92, "age >= 60", "#cfe8ff")
+    noeud(0.24, 0.58, "thalach <= 150", "#cfe8ff")
+    noeud(0.76, 0.58, "cp <= 2", "#cfe8ff")
+    noeud(0.09, 0.18, "NORMAL (0)", "#00ff37")
     noeud(0.39, 0.18, "MALADE (1)", "#ff0000")
-    noeud(0.63, 0.18, "SAIN (0)", "#03fa38")
+    noeud(0.63, 0.18, "NORMAL (0)", "#03fa38")
     noeud(0.93, 0.18, "MALADE (1)", "#ef0d0d")
 
     lien(0.5, 0.87, 0.24, 0.64, "oui")
@@ -151,7 +156,7 @@ def plot_arbre(chemin=None):
 
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.set_title("Arbre de decision (non-automatise)")
+    ax.set_title("Arbre de decision")
     fig.tight_layout()
 
     if chemin:
