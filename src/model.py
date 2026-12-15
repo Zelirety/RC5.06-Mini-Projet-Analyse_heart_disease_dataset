@@ -114,3 +114,15 @@ class SVM:
     def score(self, X, y):
         y_pred = self.predict(X)
         return np.mean(y_pred == y)
+
+def arbre_decision(data):
+    if data["cp"] == 0:
+        if data["exang"] == 1:
+            return 0
+        else:
+            return 1
+    else:
+        if data["oldpeak"] >= 2:
+            return 0
+        else:
+            return 1
