@@ -57,8 +57,8 @@ def plot_arbre(chemin=None):
     noeud(0.5, 0.92, "oldpeak <= 1", "#cfe8ff")
     noeud(0.24, 0.58, "thalach > 150", "#cfe8ff")
     noeud(0.76, 0.58, "exang == 1", "#cfe8ff")
-    noeud(0.09, 0.18, "SAIN (0)", "#00ff37")
-    noeud(0.39, 0.18, "MALADE (1)", "#ff0000")
+    noeud(0.09, 0.18, "MALADE (1)", "#ff0000")
+    noeud(0.39, 0.18, "SAIN (0)", "#00ff37")
     noeud(0.63, 0.18, "SAIN (0)", "#03fa38")
     noeud(0.93, 0.18, "MALADE (1)", "#ef0d0d")
 
