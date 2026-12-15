@@ -1,17 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Define kernel functions
-def linear_kernel(x1, x2):
-    return np.dot(x1, x2)
-
-def polynomial_kernel(x1, x2, degree=3):
-    return (np.dot(x1, x2) + 1) ** degree
-
-def rbf_kernel(x1, x2, gamma=1.0):
-    return np.exp(-gamma * np.linalg.norm(x1 - x2) ** 2)
-
-
 # Create a meshgrid for visualization
 def plot_decision_boundary(svm, X, y, title, kernel_name, chemin=None):
     # Grille fixe de 120x120 points (au lieu d'un pas h=0.02 qui en creait 130 000)
