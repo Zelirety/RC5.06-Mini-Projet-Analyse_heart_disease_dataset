@@ -1,7 +1,8 @@
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
-from model_wapper import runStatsDesc
-from utils import boite_moustache
+from model_wapper import runStatsDesc,runArbre
+from model import arbre_decision
+
 
 # Extract
 try:
@@ -40,5 +41,16 @@ data = data.sort_values("age")
 X = data["age"].values
 y = data["thalach"].values
 
-runStatsDesc(data_non_norm,columns=["mean","min","max"])
-boite_moustache(data)
+
+prediction = arbre_decision( {
+        "age": 55,
+        "sex": 1,
+        "cp": 2,
+        "trestbps": 130,
+        "chol": 240,
+        "thalach": 150,
+        "exang": 0,
+        "oldpeak": 1.2
+    })
+
+print(prediction)
