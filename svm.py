@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.datasets import load_iris, fetch_california_housing
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-import cvxopt  
+import cvxopt
 import seaborn as sns
 from matplotlib.cm import ScalarMappable
 from sklearn.metrics import mean_squared_error, r2_score
@@ -139,21 +139,25 @@ def plot_decision_boundary(svm, X, y, title, kernel_name):
     plt.show()
 
 
-# Train SVM with different kernels
-print("Training SVM with Linear Kernel...")
-svm_linear = SVM(kernel=linear_kernel, C=1.0)
-svm_linear.fit(X_train, y_train)
-accuracy = svm_linear.score(X_test, y_test)
-plot_decision_boundary(svm_linear, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'Linear')
+def run_svm():
+    # Train SVM with different kernels
+    print("Training SVM with Linear Kernel...")
+    svm_linear = SVM(kernel=linear_kernel, C=1.0)
+    svm_linear.fit(X_train, y_train)
+    accuracy = svm_linear.score(X_test, y_test)
+    plot_decision_boundary(svm_linear, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'Linear')
 
-print("Training SVM with Polynomial Kernel...")
-svm_poly = SVM(kernel=lambda x, y: polynomial_kernel(x, y, degree=3), C=1.0)
-svm_poly.fit(X_train, y_train)
-accuracy = svm_poly.score(X_test, y_test)
-plot_decision_boundary(svm_poly, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'Polynomial')
+    print("Training SVM with Polynomial Kernel...")
+    svm_poly = SVM(kernel=lambda x, y: polynomial_kernel(x, y, degree=3), C=1.0)
+    svm_poly.fit(X_train, y_train)
+    accuracy = svm_poly.score(X_test, y_test)
+    plot_decision_boundary(svm_poly, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'Polynomial')
 
-print("Training SVM with RBF Kernel...")
-svm_rbf = SVM(kernel=lambda x, y: rbf_kernel(x, y, gamma=0.5), C=1.0)
-svm_rbf.fit(X_train, y_train)
-accuracy = svm_rbf.score(X_test, y_test)
-plot_decision_boundary(svm_rbf, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'RBF')
+    print("Training SVM with RBF Kernel...")
+    svm_rbf = SVM(kernel=lambda x, y: rbf_kernel(x, y, gamma=0.5), C=1.0)
+    svm_rbf.fit(X_train, y_train)
+    accuracy = svm_rbf.score(X_test, y_test)
+    plot_decision_boundary(svm_rbf, X_train, y_train, f'Accuracy: {accuracy:.2f}', 'RBF')
+
+if __name__ == "__main__":
+    run_svm()

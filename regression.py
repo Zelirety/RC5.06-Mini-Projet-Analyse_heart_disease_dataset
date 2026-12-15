@@ -42,37 +42,40 @@ class LinearRegression:
 
         return 1 - (ss_res / ss_tot)
 
+def run_regression():
+    # Load CSV
+    data = pd.read_csv("data/heart.csv")
 
-# Load CSV
-data = pd.read_csv("data/heart.csv")
+    # Remove spaces from column names
+    data.columns = data.columns.str.strip()
 
-# Remove spaces from column names
-data.columns = data.columns.str.strip()
+    # Sort by age
+    data = data.sort_values("age")
 
-# Sort by age
-data = data.sort_values("age")
+    # Select features and target
+    X = data["age"].values
+    y = data["thalach"].values
 
-# Select features and target
-X = data["age"].values
-y = data["thalach"].values
+    # Create and train model
+    model = LinearRegression()
+    model.fit(X, y)
 
-# Create and train model
-model = LinearRegression()
-model.fit(X, y)
+    # Predictions
+    y_prediction = model.predict(X)
 
-# Predictions
-y_prediction = model.predict(X)
+    # Evaluation
+    print("R² :", model.score(X, y))
+    print("MSE :", np.mean((y - y_prediction) ** 2))
 
-# Evaluation
-print("R² :", model.score(X, y))
-print("MSE :", np.mean((y - y_prediction) ** 2))
+    # Plot
+    plt.scatter(X, y, label="Heart disease dataset")
+    plt.plot(X, y_prediction, color="red", label="Linear Regression")
 
-# Plot
-plt.scatter(X, y, label="Heart disease dataset")
-plt.plot(X, y_prediction, color="red", label="Linear Regression")
+    plt.title("Linear Regression between age and thalach")
+    plt.xlabel("Age")
+    plt.ylabel("Maximum heart rate (thalach)")
+    plt.legend()
+    plt.show()
 
-plt.title("Linear Regression between age and thalach")
-plt.xlabel("Age")
-plt.ylabel("Maximum heart rate (thalach)")
-plt.legend()
-plt.show()
+if __name__ == "__main__":
+    run_regression()
