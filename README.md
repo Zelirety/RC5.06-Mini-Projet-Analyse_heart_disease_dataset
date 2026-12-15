@@ -53,7 +53,6 @@ Elle permet donc de réaliser un problème de **classification binaire supervis�
 ├── README.md
 ├── requirements.txt
 └── src/
-    ├── main.ipynb
     ├── main.py
     ├── model.py
     ├── model_wapper.py
