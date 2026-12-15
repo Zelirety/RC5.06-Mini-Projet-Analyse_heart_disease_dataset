@@ -39,13 +39,14 @@ class LinearRegression:
         return 1 - (ss_res / ss_tot)
 
 def arbre_decision(data):
-    if data["cp"] == 0:
-        if data["exang"] == 1:
-            return 0
-        else:
+    if data["oldpeak"] <= 1:
+        if data["thalach"] > 150:
             return 1
+        else:
+            return 0
+
     else:
-        if data["oldpeak"] >= 2:
+        if data["exang"] == 1:
             return 0
         else:
             return 1

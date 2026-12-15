@@ -54,9 +54,9 @@ def plot_arbre(chemin=None):
                 ha="center", va="center",
                 bbox=dict(boxstyle="round,pad=0.1", facecolor="white", edgecolor="none"))
 
-    noeud(0.5, 0.92, "cp == 0", "#cfe8ff")
-    noeud(0.24, 0.58, "exang == 1", "#cfe8ff")
-    noeud(0.76, 0.58, "oldpeak >= 2", "#cfe8ff")
+    noeud(0.5, 0.92, "oldpeak <= 1", "#cfe8ff")
+    noeud(0.24, 0.58, "thalach > 150", "#cfe8ff")
+    noeud(0.76, 0.58, "exang == 1", "#cfe8ff")
     noeud(0.09, 0.18, "SAIN (0)", "#00ff37")
     noeud(0.39, 0.18, "MALADE (1)", "#ff0000")
     noeud(0.63, 0.18, "SAIN (0)", "#03fa38")
